@@ -1,0 +1,39 @@
+# ============================================================
+# lf2crlf configuration file (lives next to lf2crlf.ps1)
+#
+# Notes:
+#   - Each top-level key is a project; the key is the project name
+#   - Select a project at runtime with -Project <name>
+#   - The script bundles a minimal YAML parser; no modules required
+#
+# Fields:
+#   root     Project root directory (required)
+#            Quote Windows paths with single quotes so colons/#/spaces
+#            are not misread by the YAML parser
+#   include  Extensions to convert LF -> CRLF (optional)
+#            Omit to convert all files
+#   exclude  Exclusion rules, gitignore-style (optional)
+#            Supports: * ? ** trailing-slash for dirs, leading / anchor,
+#            ! negation, # comments
+#
+# Usage:
+#   .\lf2crlf.ps1                             # list all projects in config
+#   .\lf2crlf.ps1 -Project <name>              # list files to convert, prompt y/n
+#   .\lf2crlf.ps1 -Project <name> -Apply       # convert without prompting
+# ============================================================
+
+# -- Example (uncomment and adjust) --
+# my-project:
+#   root: 'C:\path\to\your\project'
+#   include:
+#     - .md
+#     - .cs
+#     - .txt
+#   exclude:
+#     - node_modules/
+#     - bin/
+#     - obj/
+#     - dist/
+#     - '*.min.js'
+#     - '*.generated.*'
+#     - '!README.md'   # Negation: force-include even if matched above
